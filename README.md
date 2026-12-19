@@ -51,3 +51,7 @@ the `model` fields to point at any other provider you have.
 
 Note: `opencode.jsonc` references the `opencode-skills-collection` npm plugin,
 which OpenCode fetches on first run — review that package before relying on it.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
