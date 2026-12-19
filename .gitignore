@@ -1,0 +1,14 @@
+# Never commit local machine state or secrets
+.DS_Store
+node_modules/
+*.log
+service.json
+auth.json
+auth*.json
+*.backup*
+*.bak
+skills/
+skill-libraries/
+RESTORE_CONFIG.md
+package.json
+package-lock.json

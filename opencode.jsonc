@@ -1,0 +1,97 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Every new session starts with the orchestrator. It delegates to the agents below
+  // and synthesizes their reports; it never edits, shells, or browses by itself.
+  "default_agent": "orchestrator",
+  "model": "opencode-go/glm-5.3",
+
+  // Preserved from your previous configuration.
+  "plugins": ["opencode-skills-collection@latest"],
+
+  "experimental": {
+    "disable_paste_summary": true,
+    "todo": true,
+    // Flat hierarchy: orchestrator -> specialist subagents. Permissions below enforce it.
+    "subagent_depth": 1
+  },
+
+  // Shared safety rules. Agent-specific rules are appended after these.
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run *", "effect": "allow" },
+    { "action": "shell", "resource": "npm test*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm *", "effect": "allow" },
+    { "action": "shell", "resource": "yarn *", "effect": "allow" },
+    { "action": "shell", "resource": "bun *", "effect": "allow" },
+    { "action": "shell", "resource": "go test*", "effect": "allow" },
+    { "action": "shell", "resource": "python*", "effect": "allow" },
+    { "action": "shell", "resource": "pytest*", "effect": "allow" },
+    { "action": "shell", "resource": "make *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "deny" },
+    // Never let a worker launch the orchestrator recursively.
+    { "action": "subagent", "resource": "orchestrator", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" }
+  ],
+
+  // Built-in agents are overridden here (not replaced by files) so their native
+  // behavior and permissions are preserved. Custom agents live in agents/*.md.
+  "agents": {
+    "build": {
+      "description": "Fallback direct coding agent when you explicitly switch away from the orchestrator",
+      "model": "opencode-go/glm-5.3#high",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "orchestrator", "effect": "deny" }
+      ]
+    },
+    "plan": {
+      "description": "Read-only planning and architecture primary agent",
+      "model": "opencode-go/kimi-k3.1-pro#high",
+      "permissions": [
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git status*", "effect": "allow" },
+        { "action": "shell", "resource": "git diff*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "orchestrator", "effect": "deny" }
+      ]
+    },
+    "explore": {
+      "description": "Fast read-only codebase and web exploration on a free model",
+      "model": "opencode/muse-ember-1.1-free",
+      "permissions": [{ "action": "shell", "resource": "*", "effect": "deny" }]
+    },
+    "general": {
+      "description": "General-purpose multi-step subagent for work with no specialist",
+      "model": "opencode-go/mimo-v2.6-flash"
+    }
+  },
+
+  // Shortcuts that keep every task on the orchestrator path.
+  "commands": {
+    "task": {
+      "description": "Route a task through the orchestrator and its specialist subagents",
+      "agent": "orchestrator",
+      "template": "Orchestrate this request end to end: choose the necessary subagents, run independent work in parallel, verify any code change with a reviewer, and synthesize the result. Request: $ARGUMENTS"
+    },
+    "review": {
+      "description": "Delegate a code and security review through the orchestrator",
+      "agent": "orchestrator",
+      "template": "Delegate a review to software/code-reviewer, and to security/security-auditor when auth, payments, secrets, or untrusted input are involved. Summarize findings by severity. Target: $ARGUMENTS"
+    }
+  }
+}
