@@ -21,8 +21,8 @@ See `ORG_CHART.md` for the full chart with models, routing rules, and commands.
 ## Install
 
 ```sh
-git clone <this-repo-url>
-cd <cloned-folder-name>
+git clone https://github.com/jorgegb7/agent-company-config.git
+cd agent-company-config
 ./install.sh
 ```
 
