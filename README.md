@@ -1,8 +1,8 @@
 # OpenCode Agent Company
 
 A ready-to-run OpenCode V2 configuration that turns OpenCode into a company of
-34 specialized agents with an orchestrator "CEO" that delegates to six
-departments. Tuned for an OpenCode Go subscription plus OpenCode free models:
+31 selectable specialized agents (plus 3 hidden maintenance agents) with an
+orchestrator "CEO" that delegates to six departments. Tuned for an OpenCode Go subscription plus OpenCode free models:
 reasoning-heavy positions use Go models with the largest allowances, and free
 models (Big Pickle, Muse Ember 1.1 Free) absorb high-volume, low-risk work.
 
@@ -22,7 +22,7 @@ See `ORG_CHART.md` for the full chart with models, routing rules, and commands.
 
 ```sh
 git clone <this-repo-url>
-cd opencode-agent-company
+cd <cloned-folder-name>
 ./install.sh
 ```
 
@@ -48,3 +48,6 @@ entry in `opencode.jsonc`.
 
 OpenCode V2 (2.5+). No API keys needed: connect an OpenCode account, or edit
 the `model` fields to point at any other provider you have.
+
+Note: `opencode.jsonc` references the `opencode-skills-collection` npm plugin,
+which OpenCode fetches on first run — review that package before relying on it.

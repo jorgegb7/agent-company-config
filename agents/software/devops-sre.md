@@ -10,10 +10,10 @@ permissions:
     effect: allow
   - action: shell
     resource: "kubectl *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "terraform*"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "make *"
     effect: allow

@@ -6,7 +6,7 @@
   "default_agent": "orchestrator",
   "model": "opencode-go/glm-5.3",
 
-  // Preserved from your previous configuration.
+  // Skills-collection plugin; reinstalls automatically on a new machine.
   "plugins": ["opencode-skills-collection@latest"],
 
   "experimental": {
@@ -16,7 +16,7 @@
     "subagent_depth": 1
   },
 
-  // Shared safety rules. Agent-specific rules are appended after these.
+  // Convenience guardrails, not a security boundary. Agent rules are appended after these.
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status*", "effect": "allow" },
@@ -45,7 +45,12 @@
     { "action": "subagent", "resource": "orchestrator", "effect": "deny" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
-    { "action": "read", "resource": "*.env.example", "effect": "allow" }
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "shell", "resource": "cat *.env*", "effect": "ask" },
+    { "action": "shell", "resource": "head *.env*", "effect": "ask" },
+    { "action": "shell", "resource": "tail *.env*", "effect": "ask" },
+    { "action": "shell", "resource": "grep *.env*", "effect": "ask" },
+    { "action": "shell", "resource": "rg *.env*", "effect": "ask" }
   ],
 
   // Built-in agents are overridden here (not replaced by files) so their native

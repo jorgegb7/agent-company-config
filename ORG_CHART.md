@@ -1,5 +1,5 @@
 # Agent Company — Org Chart & Cheat Sheet
-34 agents · 6 departments · OpenCode Go + free models · orchestrator-first
+31 selectable agents (+3 hidden maintenance) · 6 departments · OpenCode Go + free models · orchestrator-first
 
 ```
 ORCHESTRATOR (CEO) · glm-5.3#high — delegates only; never edits/shells/browses
@@ -63,7 +63,6 @@ ORCHESTRATOR (CEO) · glm-5.3#high — delegates only; never edits/shells/browse
 
 - `/task <request>` — routes any request through the CEO
 - `/review <target>` — reviewer + auditor pass through the CEO
-- `/research <topic>` — (work_organization project) business researchers
 
 ## Prompting
 
