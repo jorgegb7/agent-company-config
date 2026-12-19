@@ -97,6 +97,11 @@
       "description": "Delegate a code and security review through the orchestrator",
       "agent": "orchestrator",
       "template": "Delegate a review to software/code-reviewer, and to security/security-auditor when auth, payments, secrets, or untrusted input are involved. Summarize findings by severity. Target: $ARGUMENTS"
+    },
+    "publish": {
+      "description": "Audit-then-publish gate: security report before anything goes public",
+      "agent": "orchestrator",
+      "template": "Run security/security-auditor over the exact content to be published, present its complete report including any file:line findings, and wait for my explicit approval before pushing to the remote."
     }
   }
 }
